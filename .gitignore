@@ -2,15 +2,19 @@
 .rail-save
 .rail-save-*
 
-# Supply the game locally. Its binaries and extracted artwork stay local.
+# Include only the SWFs and fonts required to launch the patched game.
 *.swf
+!/train-traffic-control-zh.swf
+!/train-traffic-control-en.swf
 *.woff
+!/rail-ui-latin.woff
+!/rail-ui-zh.woff
 *.ttf
-train-cover.webp
 
 # Local Python, editor, and test output.
 __pycache__/
 *.py[cod]
+!/vendor/python-win-x64/*.pyd
 .venv/
 .env
 .env.*
@@ -20,3 +24,4 @@ __pycache__/
 Thumbs.db
 *.log
 *.zip
+!/vendor/python-win-x64/python313.zip

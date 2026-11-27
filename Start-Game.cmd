@@ -1,9 +1,6 @@
 @echo off
 setlocal
-where.exe python.exe >nul 2>nul
-if errorlevel 1 (
-    py.exe -3 "%~dp0serve-game.py"
-) else (
-    python.exe "%~dp0serve-game.py"
-)
-if errorlevel 1 pause
+"%~dp0vendor\python-win-x64\python.exe" "%~dp0serve-game.py" %*
+set "result=%ERRORLEVEL%"
+if not "%result%"=="0" pause
+exit /b %result%

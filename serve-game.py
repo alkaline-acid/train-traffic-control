@@ -1,3 +1,4 @@
+from argparse import ArgumentParser
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
@@ -137,10 +138,13 @@ def load_ruffle_script(path):
 
 
 def main():
+    parser = ArgumentParser(description="Launch Train Traffic Control locally.")
+    parser.add_argument("--no-browser", action="store_true", help="Print the local address without opening a browser.")
+    options = parser.parse_args()
     directory = Path(__file__).resolve().parent
     missing = sorted(name for name in GAME_ASSETS if not (directory / name).is_file())
     if missing:
-        raise SystemExit("Game files are missing. Complete the one-time build described in README.md.\n"
+        raise SystemExit("Game files are missing. Extract the entire game archive before starting.\n"
                          + "\n".join(missing))
     handler = partial(GameHandler, directory=directory,
                       ruffle_script=load_ruffle_script(directory / "ruffle" / "ruffle.js"))
@@ -148,7 +152,8 @@ def main():
         url = f"http://127.0.0.1:{server.server_port}/"
         print(f"Train Traffic Control: {url}", flush=True)
         print("Keep this window open while playing. Close it to quit.", flush=True)
-        threading.Thread(target=webbrowser.open, args=(url,), daemon=True).start()
+        if not options.no_browser:
+            threading.Thread(target=webbrowser.open, args=(url,), daemon=True).start()
         try:
             server.serve_forever()
         except KeyboardInterrupt:
