@@ -1,0 +1,22 @@
+# Personal save and temporary save written during an atomic update.
+.rail-save
+.rail-save-*
+
+# Supply the game locally. Its binaries and extracted artwork stay local.
+*.swf
+*.woff
+*.ttf
+train-cover.webp
+
+# Local Python, editor, and test output.
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.zip
